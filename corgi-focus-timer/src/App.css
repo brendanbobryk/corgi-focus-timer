@@ -1,42 +1,84 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  padding: 2rem;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.timer-card {
+  width: 280px;
+  padding: 2rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 12px 30px rgba(0, 0, 0, 0.6);
+  margin-bottom: 1.2rem;
+  transition: box-shadow 0.2s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.timer-card.focus {
+  box-shadow:
+    0 0 0 1px rgba(95, 124, 255, 0.4),
+    0 0 35px rgba(95, 124, 255, 0.35);
 }
 
-.card {
-  padding: 2em;
+.timer-card.break {
+  box-shadow:
+    0 0 0 1px rgba(142, 240, 200, 0.4),
+    0 0 35px rgba(142, 240, 200, 0.35);
 }
 
-.read-the-docs {
-  color: #888;
+.mode {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  margin-bottom: 0.8rem;
+}
+
+.time {
+  font-size: 3.2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+button {
+  background: linear-gradient(135deg, #5f7cff, #7b8cff);
+  border: none;
+  color: white;
+  padding: 0.6rem 1.4rem;
+  font-size: 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(95, 124, 255, 0.45);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(95, 124, 255, 0.6);
+}
+
+button.secondary {
+  background: transparent;
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hint {
+  opacity: 0.7;
+  font-size: 0.95rem;
 }
