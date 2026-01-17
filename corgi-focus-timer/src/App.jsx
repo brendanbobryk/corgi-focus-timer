@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
-const FOCUS_TIME = 25 * 60
-const BREAK_TIME = 5 * 60
+const DEFAULT_FOCUS = 25 * 60
+const DEFAULT_BREAK = 5 * 60
 
 function App() {
-  const [secondsLeft, setSecondsLeft] = useState(FOCUS_TIME)
+  const [focusTime, setFocusTime] = useState(DEFAULT_FOCUS)
+  const [breakTime, setBreakTime] = useState(DEFAULT_BREAK)
+  const [secondsLeft, setSecondsLeft] = useState(focusTime)
   const [isRunning, setIsRunning] = useState(false)
   const [mode, setMode] = useState('focus') // focus | break
 
@@ -17,10 +19,10 @@ function App() {
         if (prev <= 1) {
           if (mode === 'focus') {
             setMode('break')
-            return BREAK_TIME
+            return breakTime
           } else {
             setMode('focus')
-            return FOCUS_TIME
+            return focusTime
           }
         }
         return prev - 1
@@ -28,24 +30,58 @@ function App() {
     }, 1000)
 
     return () => clearInterval(interval)
-  }, [isRunning, mode])
+  }, [isRunning, mode, focusTime, breakTime])
 
   const toggleTimer = () => setIsRunning(prev => !prev)
+
   const resetTimer = () => {
     setIsRunning(false)
     setMode('focus')
-    setSecondsLeft(FOCUS_TIME)
+    setSecondsLeft(focusTime)
+  }
+
+  const handleFocusChange = e => {
+    const val = Math.max(1, Number(e.target.value))
+    setFocusTime(val * 60)
+    if (!isRunning && mode === 'focus') setSecondsLeft(val * 60)
+  }
+
+  const handleBreakChange = e => {
+    const val = Math.max(1, Number(e.target.value))
+    setBreakTime(val * 60)
+    if (!isRunning && mode === 'break') setSecondsLeft(val * 60)
   }
 
   const minutes = Math.floor(secondsLeft / 60)
   const seconds = secondsLeft % 60
 
-  const totalTime = mode === 'focus' ? FOCUS_TIME : BREAK_TIME
-  const progress = 2 * Math.PI * 90 * (1 - secondsLeft / totalTime) // r = 90 now
+  const totalTime = mode === 'focus' ? focusTime : breakTime
+  const progress = 2 * Math.PI * 90 * (1 - secondsLeft / totalTime)
 
   return (
     <div className="container">
       <h1>🐕 Corgi Focus Timer</h1>
+
+      <div className="settings">
+        <div>
+          <label>Focus (min): </label>
+          <input
+            type="number"
+            min="1"
+            value={Math.floor(focusTime / 60)}
+            onChange={handleFocusChange}
+          />
+        </div>
+        <div>
+          <label>Break (min): </label>
+          <input
+            type="number"
+            min="1"
+            value={Math.floor(breakTime / 60)}
+            onChange={handleBreakChange}
+          />
+        </div>
+      </div>
 
       <div className={`timer-card ${mode}`}>
         <div className="timer-wrapper">

@@ -138,3 +138,25 @@ button.secondary {
     font-size: 2rem;
   }
 }
+
+.settings {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+}
+
+.settings label {
+  margin-right: 0.4rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.settings input {
+  width: 60px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  border: none;
+  text-align: center;
+  font-size: 1rem;
+}
