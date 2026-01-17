@@ -60,7 +60,7 @@ function App() {
 
   return (
     <div className="container">
-      <h1>🐕 Corgi Focus Timer</h1>
+      <h1>🐶 Corgi Focus Timer</h1>
 
       <div className="settings">
         <div>
@@ -126,7 +126,7 @@ function App() {
       <p className="hint">
         {mode === 'focus'
           ? 'Stay focused! Your corgi is watching 🐶'
-          : 'Take a break! Corgi nap time 😴'}
+          : 'Take a break! Corgi nap time 🐶💤'}
       </p>
     </div>
   )
