@@ -41,7 +41,7 @@ function App() {
   const seconds = secondsLeft % 60
 
   const totalTime = mode === 'focus' ? FOCUS_TIME : BREAK_TIME
-  const progress = 2 * Math.PI * 72 * (1 - secondsLeft / totalTime)
+  const progress = 2 * Math.PI * 90 * (1 - secondsLeft / totalTime) // r = 90 now
 
   return (
     <div className="container">
@@ -49,18 +49,18 @@ function App() {
 
       <div className={`timer-card ${mode}`}>
         <div className="timer-wrapper">
-          <svg className="progress-ring" width="160" height="160">
+          <svg className="progress-ring" width="200" height="200">
             <circle
               className="progress-ring__circle"
               stroke="#5f7cff"
-              strokeWidth="8"
+              strokeWidth="10"
               fill="transparent"
-              r="72"
-              cx="80"
-              cy="80"
+              r="90"
+              cx="100"
+              cy="100"
               style={{
-                strokeDasharray: 2 * Math.PI * 72,
-                strokeDashoffset: 2 * Math.PI * 72 * (1 - secondsLeft / totalTime),
+                strokeDasharray: 2 * Math.PI * 90,
+                strokeDashoffset: progress,
                 transition: 'stroke-dashoffset 1s linear',
               }}
             />

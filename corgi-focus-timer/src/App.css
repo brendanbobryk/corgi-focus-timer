@@ -5,21 +5,21 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2rem;
+  padding: 3rem;
 }
 
 h1 {
-  font-size: 2.2rem;
-  margin-bottom: 1.5rem;
+  font-size: 2.8rem;
+  margin-bottom: 2rem;
 }
 
 .timer-card {
-  width: 240px;
-  padding: 2rem 2rem 1.5rem;
-  border-radius: 24px;
+  width: 320px;
+  padding: 2.5rem 2.5rem 2rem;
+  border-radius: 28px;
   background: linear-gradient(145deg, #1f1f33, #13131f);
   box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.6),
+    0 10px 25px rgba(0, 0, 0, 0.7),
     0 0 0 1px rgba(255, 255, 255, 0.05);
   margin-bottom: 1.5rem;
   transition: box-shadow 0.3s ease, background 0.3s ease;
@@ -30,24 +30,24 @@ h1 {
 
 .timer-card.focus {
   box-shadow:
-    0 0 40px rgba(95, 124, 255, 0.4),
-    0 12px 30px rgba(0, 0, 0, 0.6);
+    0 0 50px rgba(95, 124, 255, 0.45),
+    0 14px 35px rgba(0, 0, 0, 0.65);
 }
 
 .timer-card.break {
   box-shadow:
-    0 0 40px rgba(142, 240, 200, 0.4),
-    0 12px 30px rgba(0, 0, 0, 0.6);
+    0 0 50px rgba(142, 240, 200, 0.45),
+    0 14px 35px rgba(0, 0, 0, 0.65);
 }
 
 .timer-wrapper {
   position: relative;
-  width: 160px;
-  height: 160px;
+  width: 200px;
+  height: 200px;
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1rem;
 }
 
 .progress-ring {
@@ -63,10 +63,10 @@ h1 {
 }
 
 .time {
-  font-size: 2.8rem;
+  font-size: 3.6rem;
   font-weight: 700;
   color: #eaeaf0;
-  position: relative; /* ensure it’s above SVG */
+  position: relative;
   z-index: 1;
   display: flex;
   justify-content: center;
@@ -74,14 +74,14 @@ h1 {
 }
 
 .mode {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   opacity: 0.85;
-  margin-bottom: 0.8rem;
+  margin-bottom: 1rem;
 }
 
 .controls {
   display: flex;
-  gap: 0.8rem;
+  gap: 1rem;
   justify-content: center;
   margin-bottom: 0.5rem;
 }
@@ -90,48 +90,51 @@ button {
   background: linear-gradient(135deg, #5f7cff, #7b8cff);
   border: none;
   color: white;
-  padding: 0.7rem 1.8rem;
-  font-size: 1rem;
+  padding: 0.9rem 2rem;
+  font-size: 1.1rem;
   border-radius: 999px;
   cursor: pointer;
-  box-shadow: 0 10px 20px rgba(95, 124, 255, 0.4);
+  box-shadow: 0 12px 25px rgba(95, 124, 255, 0.45);
   transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s;
 }
 
 button:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 14px 28px rgba(95, 124, 255, 0.55);
+  box-shadow: 0 16px 32px rgba(95, 124, 255, 0.6);
   background: linear-gradient(135deg, #6f8cff, #8b9cff);
 }
 
 button.secondary {
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   box-shadow: none;
 }
 
 .mascot {
-  font-size: 1.8rem;
+  font-size: 2.2rem;
   margin-top: 0.5rem;
 }
 
 .hint {
-  font-size: 0.95rem;
-  opacity: 0.7;
-  margin-top: 0.8rem;
-  line-height: 1.4;
+  font-size: 1rem;
+  opacity: 0.75;
+  margin-top: 1rem;
+  line-height: 1.5;
 }
 
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .timer-card {
     width: 90%;
-    padding: 1.6rem 1.6rem 1.2rem;
+    padding: 2rem 2rem 1.6rem;
   }
   .timer-wrapper {
-    width: 140px;
-    height: 140px;
+    width: 160px;
+    height: 160px;
   }
   .time {
-    font-size: 2.2rem;
+    font-size: 2.8rem;
+  }
+  .h1 {
+    font-size: 2rem;
   }
 }
