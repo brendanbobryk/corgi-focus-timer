@@ -30,10 +30,7 @@ function App() {
     return () => clearInterval(interval)
   }, [isRunning, mode])
 
-  const toggleTimer = () => {
-    setIsRunning(prev => !prev)
-  }
-
+  const toggleTimer = () => setIsRunning(prev => !prev)
   const resetTimer = () => {
     setIsRunning(false)
     setMode('focus')
@@ -43,18 +40,40 @@ function App() {
   const minutes = Math.floor(secondsLeft / 60)
   const seconds = secondsLeft % 60
 
+  const totalTime = mode === 'focus' ? FOCUS_TIME : BREAK_TIME
+  const progress = 2 * Math.PI * 72 * (1 - secondsLeft / totalTime)
+
   return (
     <div className="container">
       <h1>🐕 Corgi Focus Timer</h1>
 
       <div className={`timer-card ${mode}`}>
+        <div className="timer-wrapper">
+          <svg className="progress-ring" width="160" height="160">
+            <circle
+              className="progress-ring__circle"
+              stroke="#5f7cff"
+              strokeWidth="8"
+              fill="transparent"
+              r="72"
+              cx="80"
+              cy="80"
+              style={{
+                strokeDasharray: 2 * Math.PI * 72,
+                strokeDashoffset: 2 * Math.PI * 72 * (1 - secondsLeft / totalTime),
+                transition: 'stroke-dashoffset 1s linear',
+              }}
+            />
+          </svg>
+
+          <div className="time">
+            {minutes}:{seconds.toString().padStart(2, '0')}
+          </div>
+        </div>
+
         <p className="mode">
           {mode === 'focus' ? 'Focus Time' : 'Break Time'}
         </p>
-
-        <div className="time">
-          {minutes}:{seconds.toString().padStart(2, '0')}
-        </div>
 
         <div className="controls">
           <button onClick={toggleTimer}>
@@ -64,6 +83,8 @@ function App() {
             Reset
           </button>
         </div>
+
+        <p className="mascot">{mode === 'focus' ? '🐕💨' : '🐕😴'}</p>
       </div>
 
       <p className="hint">
